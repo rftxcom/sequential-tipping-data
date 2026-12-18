@@ -8,12 +8,12 @@ import time
 # Add parent directory to path for imports
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from sequential_tipping_model.config import ModelConfig, ExperimentConfig
-from sequential_tipping_model.experiments import (
+from .config import ModelConfig, ExperimentConfig
+from .experiments import (
     run_validation, run_experiment_1, run_experiment_2,
     run_experiment_3, run_experiment_4,
 )
-from sequential_tipping_model.analysis import (
+from .analysis import (
     plot_validation, plot_experiment_1, plot_experiment_2,
     plot_experiment_3, plot_experiment_4, generate_summary_table,
 )

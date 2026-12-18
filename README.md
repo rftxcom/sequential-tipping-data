@@ -162,12 +162,12 @@ The permutation test (the confirmatory test of the specific three-band predictio
 
 ### Architecture
 
-The ABM implements 5 coupled institutional networks (pillars) with Granovetter/Xie threshold dynamics. Each pillar is a small-world network of agents with individual defection thresholds drawn from a normal distribution. A committed minority ("the movement") recruits agents over 20 time steps according to one of several allocation strategies.
+The ABM implements 5 coupled institutional networks (pillars) with Granovetter/Xie threshold dynamics. Each pillar is a network of agents (Barabasi-Albert for the military, Watts-Strogatz small-world for the legislature and religious pillar, Erdos-Renyi random for the judiciary and business) with individual defection thresholds drawn from a normal distribution. A committed minority ("the movement") recruits agents over 20 time steps according to one of several allocation strategies.
 
 **Key components:**
 - **5 pillars:** Military (200 agents), Legislature (300), Judiciary (150), Business (500), Religious (100) -- total 1,250 agents
 - **Threshold dynamics:** Agents defect when the fraction of defected neighbors exceeds their individual threshold
-- **3 coupling mechanisms:** Cascade (defection in one pillar directly influences neighbors in another), Mechanical (tipping one pillar shifts thresholds in coupled pillars), Bridge (agents with connections across pillars transmit influence)
+- **3 coupling mechanisms:** Cascade (once a source pillar's defection rate passes the trigger, thresholds of non-defected agents in the target pillar are lowered), Mechanical (once triggered, a share of the target pillar's non-defected members is converted directly, as in an appointment chain), Bridge (agents with connections across pillars transmit influence). The default configuration (Experiments 1, 2 and 4) uses cascade and bridge coupling; mechanical coupling appears in Experiment 3's mixed scenario.
 - **100 replications** per parameter combination; 31 committed-minority (C) values tested from 1% to 30%
 
 ### Experiments
@@ -204,12 +204,14 @@ matplotlib
 pandas
 scipy
 scikit-learn
+seaborn
+diptest
 ```
 
 Install with:
 
 ```bash
-pip install networkx numpy matplotlib pandas scipy scikit-learn
+pip install networkx numpy matplotlib pandas scipy scikit-learn seaborn diptest
 ```
 
 ### Running the ABM
@@ -240,7 +242,14 @@ See `abm/model_specification.md` for the full formal specification, including al
 
 ### Running the Meta-Analysis
 
-The meta-analysis statistical tests (KDE, GMM, dip test, permutation test, method stratification) were implemented in the Python scripts that produced the output in `meta-analysis/`. The dataset (`threshold_dataset.csv`) and the analysis specification (`specs/meta_analysis_specification.md`) are sufficient to reproduce all statistical tests independently. Key parameters:
+The scripts that produced the meta-analysis output are in `meta-analysis/scripts/`. From the repository root:
+
+```bash
+python meta-analysis/scripts/convergence_test.py      # writes meta-analysis/output/
+python meta-analysis/scripts/sensitivity_analysis.py  # writes meta-analysis/sensitivity_output/
+```
+
+Each run takes about ten seconds. Key parameters:
 
 - Permutation test: 10,000 random draws from Uniform(0, 0.5)
 - GMM: k=1 through k=5, BIC model selection

@@ -112,7 +112,7 @@ Three of four counter-strategies (fragmentation, atomization, decapitation) actu
 
 **Implication for theory:** This is a significant theoretical finding. The standard counter-mobilization toolkit (Chenoweth & Stephan's framework) assumes these strategies weaken movements. The model reveals that strategies which disrupt network structure actually help movements by degrading the social fabric that maintains institutional loyalty. This creates a "regime's dilemma": the harder you crack down on network infrastructure, the easier you make it for committed minorities to cascade through the system.
 
-The only effective counter-strategy is one that raises individual material costs of defection (co-optation) without disrupting network structure. But even this has limited effect against concentrated sequential pressure.
+The only counter-strategy that does not backfire is one that raises individual material costs of defection (co-optation) without disrupting network structure. In this model it has no measurable effect on the tipping threshold.
 
 ---
 
